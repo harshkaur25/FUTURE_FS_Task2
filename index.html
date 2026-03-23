@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini CRM</title>
+  <style>
+   body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 15px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+li {
+  margin: 10px;
+}
+  </style>
+</head>
+<body>
+
+<h1>Client Lead Manager</h1>
+
+<input id="name" placeholder="Name"><br>
+<input id="email" placeholder="Email"><br>
+<button onclick="saveLead()">Save</button>
+
+<h2>Leads</h2>
+<ul id="list"></ul>
+
+<script>
+let leads = JSON.parse(localStorage.getItem("leads")) || [];
+
+function displayLeads() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  leads.forEach((lead, index) => {
+    let li = document.createElement("li");
+    li.innerHTML = lead.name + " | " + lead.email +
+    ` <button onclick="deleteLead(${index})">Delete</button>`;
+    list.appendChild(li);
+  });
+}
+
+function saveLead() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  leads.push({ name, email });
+  localStorage.setItem("leads", JSON.stringify(leads));
+
+  displayLeads();
+}
+
+function deleteLead(index){
+  leads.splice(index,1);
+  localStorage.setItem("leads", JSON.stringify(leads));
+  displayLeads();
+}
+
+displayLeads();
+</script>
+
+</body>
+</html>
